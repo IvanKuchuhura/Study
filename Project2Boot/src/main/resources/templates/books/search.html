@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Search Book</title>
+</head>
+<body>
+
+<form th:method="GET" th:action="@{/books/search/result}">
+
+<label for="keyword">Write Title</label>
+<input type="text" name="keyword" id="keyword" th:value="${keyword}">
+<input type="submit" value="Search">
+
+</form>
+
+<div th:if="${books !=null}">
+    <div th:if="${books.isEmpty()}">
+        <p>No books found.</p>
+    </div>
+    <div th:unless="${books.isEmpty()}">
+
+        <ul>
+
+            <li th:each="book : ${books}">
+
+                <p th:text="'&quot;' + ${book.getTitle()} + '&quot; ' + ${book.getAuthor()} + ' ' + ${book.getYear()}"> Book </p>
+
+
+                <span th:if="${book.getOwner() != null}"
+                        th:text="'Right now book has: '+${book.getOwner().getFullName()}">
+                </span>
+
+                <span th:if="${book.getOwner() == null}">
+                    <span>Right now book is free. </span>
+                    <a th:href="@{/books/{id}(id=${book.getId()})}">Click here to assign a person</a>
+                    </span>
+                <hr>
+            </li>
+
+        </ul>
+    </div>
+
+</div>
+
+</body>
+</html>

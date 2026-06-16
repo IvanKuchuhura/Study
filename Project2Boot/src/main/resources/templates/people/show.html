@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Person Information</title>
+</head>
+<body>
+<p th:text="${person.getFullName()}"></p>
+<p th:text="${person.getBirthYear()}"></p>
+<div th:if="${books.isEmpty()}">
+    <p>Person didnt take any book</p>
+</div>
+
+
+<div th:unless="${books.isEmpty()}">
+    <ul>
+        <li th:each="book : ${books}"
+            th:style="${book.isExpired()} ? 'color: red;' : 'color: green;'">
+            <span th:text="${book.getTitle()}"></span>
+        </li>
+    </ul>
+</div>
+
+<a th:href="@{/people/{id}/edit(id=${person.getId()})}">Update Person</a>
+
+<form th:method="DELETE" th:action="@{/people/{id}(id=${person.getId()})}">
+    <input type="submit" value="Delete">
+</form>
+</body>
+</html>
